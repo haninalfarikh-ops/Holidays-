@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إجازتي</title>
+<meta name="claude:search" content="تطبيق عربي شخصي يعدّ الأيام حتى أقرب ويكند والإجازة القادمة في العام الدراسي 2027، مع تقويم أسبوعي وشهري ونسب إنجاز وبطاقة سفر وعبارة يومية. بطاقات زجاجية فوق صورة شارع ممطر بالأزرق الليلي والذهبي. Holiday and weekend countdown calendar.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111b33">
+<meta name="format-detection" content="telephone=no,date=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="إجازتي">
+<link rel="apple-touch-icon" href="icon180.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Messiri;font-weight:500;font-display:swap;src:url(el-messiri-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Messiri;font-weight:700;font-display:swap;src:url(el-messiri-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Messiri;font-weight:500;font-display:swap;src:url(el-messiri-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Messiri;font-weight:700;font-display:swap;src:url(el-messiri-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+:root{color-scheme:dark;--night:#111b33;--gold:#f6cf85;--cream:#fdf4e3;--soft:#ddd6cf;--sky:#a9c3ee;--glass:rgba(17,27,52,.58);--line:rgba(253,244,227,.2);--head:Messiri,"Geeza Pro",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--night)}
+body{margin:0;color:var(--cream);font:400 16px/1.6 Plex,-apple-system,"Geeza Pro",Tahoma,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.25}
+h2{font-size:21px}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+#photo{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;object-fit:cover;object-position:52% 30%;z-index:-2}
+#veil{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(180deg,rgba(17,27,51,.5),rgba(17,27,51,.05) 34%,rgba(17,27,51,.1) 60%,rgba(17,27,51,.62))}
+main{max-width:540px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(112px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:20px;-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 32px rgba(6,10,24,.28)}
+.glass+.glass{margin-top:14px}
+.soft{color:var(--soft);font-size:14px}.gold{color:var(--gold)}
+.num{font-family:var(--head);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top{margin-bottom:18px;text-shadow:0 1px 12px rgba(8,10,24,.75)}
+.top h1{font-size:34px;margin-top:2px}
+.view>*{animation:rise .5s cubic-bezier(.2,.75,.25,1) backwards}
+.view>:nth-child(2){animation-delay:.05s}.view>:nth-child(3){animation-delay:.1s}.view>:nth-child(4){animation-delay:.15s}.view>:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{transform:translateY(18px)}}
+@keyframes swap{from{opacity:0;transform:translateX(var(--from,0))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<img id="photo" src="rain.jpg" alt="" aria-hidden="true"><div id="veil"></div>
+<main>
+
+<!-- اليوم -->
+<style>
+#clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 12px;text-align:center}
+#clock div+div{border-inline-start:1px solid var(--line)}
+#clock .num{display:block;font-size:42px;color:var(--gold)}
+#clock span{font-size:14px;color:var(--soft)}
+#restMsg{font-size:29px;color:var(--gold);margin:8px 0}
+#quote{min-height:21vh;display:grid;align-content:center;justify-items:center;text-align:center;padding:26px 8px;font:500 25px/1.5 var(--head);text-shadow:0 1px 3px rgba(8,10,24,.9),0 2px 22px rgba(8,10,24,.95);text-wrap:balance}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0}
+.day{min-height:74px;border-radius:16px;display:grid;align-content:center;justify-items:center;gap:3px;background:rgba(253,244,227,.08);font-size:13px;transition:transform .2s}
+.day:active{transform:scale(.94)}
+.day b{font:700 20px/1.1 var(--head)}
+.day i{font-style:normal;font-size:13px;line-height:1;height:13px}
+.rest{background:var(--gold);color:#2a2140}
+.today{box-shadow:0 0 0 2px var(--night),0 0 0 4px var(--cream)}
+.gone:not(.today){opacity:.5}
+.sel{outline:2px solid var(--sky);outline-offset:2px}
+.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.nav:disabled{opacity:.3}.nav svg{width:18px}
+.note{border-top:1px solid var(--line);padding-top:12px;font-size:15px;min-height:62px}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:start}
+.next h2{font-size:25px;margin:2px 0}
+.next aside{text-align:center;font-size:14px;color:var(--soft)}
+.next aside .num{display:block;font-size:54px;color:var(--gold)}
+.meters{display:grid;gap:16px;margin-top:16px}
+.bar{height:9px;border-radius:9px;background:rgba(253,244,227,.17);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--gold);transition:width .8s cubic-bezier(.2,.75,.25,1)}
+.left{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.left .num{font-size:44px;color:var(--gold)}
+</style>
+<section class="view" id="v-home">
+  <header class="top"><p id="hello"></p><h1>أيام جميلة بانتظارك</h1><p id="date"></p></header>
+  <div class="glass" id="weekend" aria-live="off">
+    <h2 id="wkTitle"></h2>
+    <div id="clock" role="timer"><div><b class="num" id="cd"></b><span>يوم</span></div><div><b class="num" id="ch"></b><span>ساعة</span></div><div><b class="num" id="cm"></b><span>دقيقة</span></div><div><b class="num" id="cs"></b><span>ثانية</span></div></div>
+    <p id="restMsg" class="num" hidden></p>
+    <p class="soft" id="wkSub"></p>
+  </div>
+  <p id="quote"></p>
+  <div class="glass">
+    <div class="row"><button class="nav" id="wPrev" aria-label="الأسبوع السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button id="wNow" style="text-align:center;min-height:44px"><h2 id="wTitle"></h2><span class="soft" id="wRange"></span></button>
+    <button class="nav" id="wNext" aria-label="الأسبوع التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button></div>
+    <div class="days" id="week"></div>
+    <p class="note" id="weekNote" aria-live="polite"></p>
+  </div>
+  <button class="glass next" id="next" data-go="holidays" style="margin-top:14px"></button>
+  <div class="glass">
+    <h2>إنجازك</h2>
+    <div class="meters">
+      <div><div class="row"><span>هذا الأسبوع</span><b class="gold" id="wPct"></b></div><div class="bar"><i id="wBar"></i></div><p class="soft" id="wTxt"></p></div>
+      <div><div class="row"><span>العام</span><b class="gold" id="yPct"></b></div><div class="bar"><i id="yBar"></i></div><p class="soft" id="yTxt"></p></div>
+    </div>
+    <div class="left"><b class="num" id="wkLeft"></b><p id="wkLeftTxt"></p></div>
+  </div>
+</section>
+
+<!-- التقويم -->
+<style>
+#month{margin:12px 0}.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:13px;color:var(--soft);margin-top:16px}
+#month .day{min-height:46px;border-radius:13px}#month .day b{font-size:18px}
+.day.hol{background:rgba(169,195,238,.38)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin:0 0 12px}.key span{display:flex;align-items:center;gap:7px}.key i{width:14px;height:14px;border-radius:5px;background:rgba(253,244,227,.16)}
+.stop{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.stop .num{font-size:30px;color:var(--gold);text-align:center}.stop .num small{display:block;font:400 13px/1.5 Plex,sans-serif;color:var(--soft)}
+#stops{margin-top:12px}
+#more{width:100%;min-height:46px;border-radius:16px;border:1px solid var(--line);margin-top:6px}
+</style>
+<section class="view" id="v-calendar" hidden>
+  <header class="top"><h1>التقويم</h1><p>كل جمعة وسبت محطة صغيرة للراحة</p></header>
+  <div class="glass">
+    <div class="row"><button class="nav" id="mPrev" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button><button id="mNow" style="min-height:44px"><h2 id="mTitle"></h2></button><button class="nav" id="mNext" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button></div>
+    <div class="dow"><span>أحد</span><span>اثنين</span><span>ثلاثا</span><span>أربعا</span><span>خميس</span><span>جمعة</span><span>سبت</span></div>
+    <div class="days" id="month"></div>
+    <div class="key"><span><i style="background:var(--gold)"></i>ويكند</span><span><i style="background:rgba(169,195,238,.55)"></i>إجازة</span><span><i></i>يوم عمل</span></div>
+    <p class="note" id="monthNote" aria-live="polite"></p>
+  </div>
+  <div class="glass"><h2>محطات الراحة القادمة</h2><p class="soft" id="stopsSum"></p><div id="stops"></div><button id="more"></button></div>
+</section>
+
+<!-- الإجازات -->
+<style>
+.leg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;min-height:62px;font-size:15px}
+.leg::before{content:"";justify-self:center;width:0;height:100%;border-inline-start:3px dotted var(--gold)}
+.leg b{color:var(--gold)}
+.leg span{justify-self:start;background:var(--glass);border-radius:14px;padding:5px 13px;margin-block:8px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hol-card .ico{font-size:28px;line-height:1.2}
+.hol-card .head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:13px;align-items:center}
+.hol-card aside{text-align:center;font-size:13px;line-height:1.35;color:var(--soft)}.hol-card aside .num{display:block;font-size:38px;color:var(--gold)}
+.past{opacity:.62}.up{border-color:var(--gold)}
+.sum{text-align:center}.sum .num{display:block;font-size:64px;color:var(--gold);margin-bottom:4px}
+</style>
+<section class="view" id="v-holidays" hidden>
+  <header class="top"><h1>إجازات 2027</h1><p>آخر يوم دوام: الثلاثاء 29 يونيو 2027</p></header>
+  <div class="glass sum" id="total"></div>
+  <div id="path"></div>
+</section>
+
+<!-- السفر -->
+<style>
+.card-trip{padding:0;overflow:hidden;background:rgba(17,27,52,.72)}
+.card-trip svg{display:block;width:100%;height:auto}
+.trip{padding:20px}
+.trip h2{font-size:31px;direction:ltr;text-align:center}
+.draft{display:block;width:fit-content;margin:8px auto 0;font-size:14px;border:1px dashed var(--gold);color:var(--gold);border-radius:20px;padding:3px 14px}
+#tripCount{text-align:center;margin:20px 0}#tripCount .num{display:block;font-size:80px;color:var(--gold)}
+.pass{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;border-top:2px dashed var(--line);padding-top:18px;text-align:center}
+.pass b{display:block;font:700 21px/1.35 var(--head)}
+.pass svg{width:34px;color:var(--gold)}
+</style>
+<section class="view" id="v-trip" hidden>
+  <header class="top"><h1>حلم الربيع</h1><p>شوارع قديمة، وقهوة على مهل</p></header>
+  <div class="glass card-trip">
+    <svg viewBox="0 0 400 250" role="img" aria-label="رسم لتلال توسكانا وقت الغروب مع أشجار السرو وبرج وقبة">
+      <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4379"/><stop offset=".62" stop-color="#d99a7a"/><stop offset="1" stop-color="#fbd793"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b6a82"/><stop offset="1" stop-color="#c58f80"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d4469"/><stop offset="1" stop-color="#6a5878"/></linearGradient></defs>
+      <path fill="url(#a)" d="M0 0h400v250H0z"/><circle cx="292" cy="128" r="30" fill="#fff0c9"/>
+      <path fill="#fff0c9" opacity=".3" d="M20 62c30-14 62-12 96-4 22 5 40 2 58-3-14 14-38 17-62 14-32-4-60-5-92-7zM232 42c26-9 52-8 82-1 18 4 34 1 50-3-14 12-34 14-54 11-28-3-52-5-78-7z"/>
+      <path fill="url(#b)" d="M0 158c50-26 96-22 146-8 60 17 98-20 156-18 40 1 70 12 98 22v96H0z"/>
+      <g><path fill="#6b4f63" d="M98 82h20v80H98z"/><path fill="#8d6872" d="M111 82h7v80h-7z"/><path fill="#6b4f63" d="M94 78h28v7H94zM97 78v-9h22v9z"/><path fill="#593f55" d="m95 69 13-20 13 20z"/><path fill="#2f3355" d="M104 90h8v13h-8z"/>
+      <path fill="#7b5b69" d="M126 124h84v44h-84z"/><path fill="#a4776f" d="M188 124h22v44h-22z"/><path fill="#b4614e" d="M136 124c0-29 14-44 32-44s32 15 32 44z"/><path fill="#d5846a" d="M176 81c15 4 24 18 24 43h-14c0-22-3-35-10-43z"/><path fill="#fdf0d4" d="M163 70h10v12h-10zM166.500 60h3v10h-3z"/><path fill="#2f3355" d="M140 168v-20a7 7 0 0 1 14 0v20zM163 168v-20a7 7 0 0 1 14 0v20z"/><path fill="#fbd793" d="M192 140h8v11h-8z"/></g>
+      <path fill="url(#c)" d="M0 184c58-26 112-20 168-8 74 16 130-18 232-4v78H0z"/>
+      <path fill="none" stroke="#fbd793" stroke-width="5" stroke-linecap="round" opacity=".85" d="M206 250c-6-22 48-28 42-44-4-10-26-12-22-22"/>
+      <path fill="#1d2747" d="M0 222c70-24 126-14 196-2 80 14 136-8 204-10v40H0z"/>
+      <g fill="#1a2140"><path d="M330 214c-10-36-6-78 4-100 10 22 14 64 4 100zM360 214c-9-30-6-62 3-82 10 20 13 52 4 82zM304 214c-7-24-5-48 3-64 8 16 10 40 4 64zM40 226c-9-32-6-66 4-88 10 22 13 56 4 88zM66 224c-7-22-5-46 3-60 8 14 10 38 4 60z"/></g>
+      <g fill="none" stroke="#e8b27e" stroke-width="2" opacity=".6"><path d="M338 122c5 24 6 56 1 86M367 140c4 20 5 44 1 68M48 146c5 22 5 48 1 74"/></g>
+      <path fill="none" stroke="#fdf4e3" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" d="M378 86C330 34 268 22 214 38"/><path fill="#fdf4e3" d="m204 41 17-10-3 7 9 3-9 2-2 8-4-7z"/>
+    </svg>
+    <div class="trip"><h2>My Italian Escape 🇮🇹</h2><span class="draft">موعد مقترح، ولا يوجد حجز مؤكد</span>
+      <div id="tripCount"></div>
+      <div class="pass"><div><span class="soft">السفر</span><b>1 مارس</b><span class="soft">الاثنين</span></div><div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12.500 5 11l3 1.500h4L8 5h2.500l6 7.500H20a1.800 1.800 0 0 1 0 0c1 0 2 .5 2 1.200s-1 1.300-2 1.300h-9z"/></svg><p class="soft">12 ليلة</p></div><div><span class="soft">العودة</span><b>13 مارس</b><span class="soft">السبت</span></div></div>
+    </div>
+  </div>
+  <div class="glass"><h2>داخل إجازة الربيع 🌷</h2><p>الرحلة كلها ضمن الإجازة (26 فبراير–13 مارس)، ويسبقها 3 أيام للاستعداد على مهل. العودة في آخر يوم إجازة، والدوام يبدأ في اليوم التالي، الأحد 14 مارس.</p></div>
+</section>
+<p class="soft" id="offline" style="text-align:center;margin-top:18px" hidden>جاهز للعمل دون اتصال</p>
+</main>
+
+<style>
+#tabs{position:fixed;z-index:5;bottom:calc(12px + env(safe-area-inset-bottom,0px)*.6);left:50%;transform:translateX(-50%);width:min(500px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:28px;background:rgba(17,27,52,.93)}
+#tabs button{min-height:54px;border-radius:22px;font-size:13px;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--soft);transition:background .3s,color .3s}
+#tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tabs [aria-current]{background:rgba(246,207,133,.18);color:var(--gold);font-weight:600}
+</style>
+<nav id="tabs" class="glass" aria-label="أقسام التطبيق">
+<button data-go="home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19"/></svg>اليوم</button>
+<button data-go="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 2.500V7M16 2.500V7M3 10.500h18"/></svg>التقويم</button>
+<button data-go="holidays"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9zM12 12v6.500a2.500 2.500 0 0 0 5 0"/></svg>الإجازات</button>
+<button data-go="trip"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M9 12v4M15 12v4"/></svg>السفر</button>
+</nav>
+
+<script>
+{
+/* ===== الحسابات: كل يوم رقم صحيح (أيام منذ 1970) بتوقيت السعودية UTC+3 ===== */
+const MS=864e5, RIYADH=3*36e5;
+const D=(y,m,d)=>Date.UTC(y,m-1,d)/MS;
+const nowR=()=>Date.now()+RIYADH;
+const today=()=>Math.floor(nowR()/MS);
+const parts=n=>{const x=new Date(n*MS);return{y:x.getUTCFullYear(),m:x.getUTCMonth(),d:x.getUTCDate(),w:x.getUTCDay()}};
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const SHORT=['أحد','اثنين','ثلاثا','أربعا','خميس','جمعة','سبت'];
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const BASE=D(2026,12,28), LAST=D(2027,6,29), TRIP=D(2027,3,1), BACK=D(2027,3,13);
+const HOL=[
+ {e:'❄️',n:'إجازة الشتاء',a:D(2027,1,8),b:D(2027,1,16)},
+ {e:'☕',n:'استراحة الشتاء',a:D(2027,2,19),b:D(2027,2,22)},
+ {e:'🌷',n:'إجازة الربيع',a:D(2027,2,26),b:D(2027,3,13)},
+ {e:'🌿',n:'استراحة أواخر الربيع',a:D(2027,5,13),b:D(2027,5,22)},
+ {e:'☀️',n:'إجازة الصيف',a:D(2027,6,30),b:Infinity}];
+const isWk=n=>{const w=parts(n).w;return w===5||w===6};
+const holOf=n=>HOL.find(h=>n>=h.a&&n<=h.b);
+const isWork=n=>!isWk(n)&&!holOf(n);
+const work=(a,b)=>{let c=0;for(let i=a;i<=b;i++)if(isWork(i))c++;return c};
+/* ويكندات مستقلة فقط: المتداخلة مع إجازة تُحسب ضمن الإجازة مرة واحدة */
+const WK=[];for(let i=BASE;i<=LAST;i++)if(parts(i).w===5&&!holOf(i)&&!holOf(i+1))WK.push({e:'🌙',n:'ويكند',a:i,b:i+1,wk:true});
+const STOPS=[...WK,...HOL].sort((x,y)=>x.a-y.a);
+const TOTAL=work(BASE,LAST);
+
+/* ===== صياغة عربية ===== */
+const pl=(n,one,two,few,many)=>n===0?`0 ${many}`:n===1?one:n===2?two:n%100>=3&&n%100<=10?`${n} ${few}`:`${n} ${many}`;
+const wd=n=>pl(n,'يوم عمل واحد','يوما عمل','أيام عمل','يوم عمل');
+const dy=n=>pl(n,'يوم واحد','يومان','أيام','يومًا');
+const wk=n=>pl(n,'ويكند واحد','ويكندان','ويكندات','ويكند');
+const unit=(n,few,many)=>n%100>=3&&n%100<=10?few:many;
+const dm=n=>{const p=parts(n);return`${p.d} ${MON[p.m]}`};
+const range=(a,b)=>b===Infinity?`تبدأ ${dm(a)}`:parts(a).m===parts(b).m?`${parts(a).d}–${dm(b)}`:`${dm(a)}–${dm(b)}`;
+const full=n=>{const p=parts(n);return`${DAYS[p.w]} ${p.d} ${MON[p.m]} ${p.y}`};
+const away=(n,t)=>n===t?'اليوم':n===t+1?'غدًا':n===t+2?'بعد يومين':`بعد ${dy(n-t)}`;
+
+const QUOTES=['كل يوم يقربك من حياة تحبينها.','استمتعي بالطريق، وليس فقط بالوصول.','لا تنتظري الإجازة لتعيشي لحظات جميلة.','هناك دائمًا شيء جميل يستحق الانتظار.','أيام أخف ولحظات أجمل قادمة.',
+'قهوة دافئة وبداية هادئة، وهذا يكفي للصباح.','اتركي في يومك مساحة صغيرة لشيء تحبينه.','الراحة ليست مكافأة، هي جزء من الحياة.','المطر يجعل أضواء الشوارع أجمل.','خطوة هادئة اليوم تكفي.','في كل أسبوع نافذة صغيرة تطل على الراحة.','افعلي اليوم شيئًا واحدًا يبهجك.','المدن البعيدة تعرف كيف تنتظر.','خففي الخطى قليلًا، فالمشهد جميل.','مساء لطيف ينتظرك بعد هذا النهار.','احتفظي بلحظة واحدة حلوة من يومك.','بعض الأيام عادية، وفي ذلك جمالها.','ما أنجزته بالأمس يخفف عنك اليوم.','افتحي النافذة، وخذي نفسًا طويلًا.','السفر يبدأ من لحظة التخيل.','لديك وقت، ولا داعي للعجلة.','أغنية تحبينها قد تغير شكل الطريق.','كوني لطيفة مع نفسك كما أنت مع الآخرين.','شيء جميل صغير يكفي ليصبح اليوم مختلفًا.','الأيام تمضي بهدوء نحو ما تحبين.','اليوم صفحة جديدة، فاكتبيها بخط مريح.','ابتسامة عابرة قد تكون أجمل ما في اليوم.','بعد كل دوام بيت دافئ ووقت لك.','خططي لنزهة قصيرة، ولو حول الحي.','الضوء الذهبي آخر النهار يستحق التوقف.','القليل من الهدوء يصنع فرقًا كبيرًا.','عيشي هذا اليوم، فهو أيضًا من العمر الجميل.','موعدك القادم مع الراحة أقرب مما تظنين.','رتبي لنفسك متعة صغيرة هذا المساء.','ما زال في العام كثير من الصباحات الحلوة.','أنت أقرب اليوم من الأمس.','وجبة طيبة وصحبة طيبة، وهكذا يكتمل اليوم.'];
+
+/* ===== العرض ===== */
+const $=i=>document.getElementById(i), txt=(i,s)=>{if($(i).textContent!==String(s))$(i).textContent=s};
+let T=today(), wOff=0, mOff=0, selW=null, selM=null, open=false, target=null;
+const sunday=n=>n-parts(n).w;
+
+function describe(n){
+ const h=holOf(n), t=T, rel=n>=t?` (${away(n,t)})`:'';
+ let s;
+ if(h)s=`${h.e} ${h.n}${n===TRIP?'، والسفر المقترح إلى إيطاليا':n===BACK?'، والعودة المقترحة من إيطاليا':n>TRIP&&n<BACK?'، ضمن رحلة إيطاليا المقترحة':''}`;
+ else if(isWk(n))s='ويكند، وقت لك';
+ else if(n===LAST)s='آخر يوم دوام في العام';
+ else {const st=STOPS.find(x=>x.a>n);s=`يوم عمل، و${st.wk?'الويكند':st.n} ${away(st.a,n)}${n===t?'':' منه'}`}
+ return`<b>${full(n)}</b>${rel}<br><span class="soft">${s}</span>`;
+}
+const cell=(n,sel,name)=>{const r=isWk(n),h=holOf(n);
+ return`<button class="day ${r?'rest':h?'hol':''} ${n===T?'today':''} ${n<T?'gone':''} ${n===sel?'sel':''}" data-n="${n}" aria-label="${full(n)}">${name?`<span>${SHORT[parts(n).w]}</span>`:''}<b>${parts(n).d}</b>${name?`<i>${h?h.e:''}</i>`:''}</button>`};
+
+function drawWeek(dir){
+ const s=sunday(T)+wOff*7, sel=selW??(wOff?s:T);
+ txt('wTitle',wOff===0?'هذا الأسبوع':wOff===1?'الأسبوع القادم':wOff===-1?'الأسبوع الماضي':wOff>0?`بعد ${pl(wOff,'','أسبوعين','أسابيع','أسبوعًا')}`:`قبل ${pl(-wOff,'','أسبوعين','أسابيع','أسبوعًا')}`);
+ txt('wRange',wOff?`${range(s,s+6)}، اضغطي للعودة`:range(s,s+6));
+ $('week').innerHTML=[0,1,2,3,4,5,6].map(i=>cell(s+i,selW,1)).join('');
+ $('weekNote').innerHTML=describe(sel);
+ $('wPrev').disabled=s<=sunday(BASE);$('wNext').disabled=s>=D(2027,12,19);
+ slide('week',dir);
+}
+function drawMonth(dir){
+ const p=parts(T),y=p.y+Math.floor((p.m+mOff)/12),m=((p.m+mOff)%12+12)%12;
+ const a=Date.UTC(y,m,1)/MS,len=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ txt('mTitle',`${MON[m]} ${y}`);
+ $('month').innerHTML='<span></span>'.repeat(parts(a).w)+Array.from({length:len},(_,i)=>cell(a+i,selM)).join('');
+ $('monthNote').innerHTML=describe(selM??(mOff?a:T));
+ $('mPrev').disabled=a<=D(2026,12,1);$('mNext').disabled=a>=D(2027,12,1);
+ slide('month',dir);
+}
+function slide(id,dir){if(!dir||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ $(id).animate([{opacity:0,transform:`translateX(${dir*-28}px)`},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.75,.25,1)'})}
+
+function drawAll(){
+ const t=T;
+ txt('date',full(t));txt('quote',QUOTES[((t-BASE)%QUOTES.length+QUOTES.length)%QUOTES.length]);
+ /* أقرب ويكند أو راحة */
+ const cur=STOPS.find(x=>t>=x.a&&t<=x.b), nx=STOPS.find(x=>x.a>t);
+ $('clock').hidden=!!cur;$('restMsg').hidden=!cur;target=null;
+ if(cur){
+  txt('wkTitle',cur.wk?'حلّ الويكند':`${cur.e} أنتِ في ${cur.n}`);
+  txt('restMsg','حان وقت الراحة والاستمتاع بالحياة');
+  txt('wkSub',cur.b===Infinity?'انتهى العام الدراسي، والصيف كله لك.':cur.b===t?'اليوم آخر أيام الراحة، فاستمتعي به على مهل.':`راحتك مستمرة حتى ${DAYS[parts(cur.b).w]} ${dm(cur.b)}، أمامك ${dy(cur.b-t+1)} مع اليوم.`);
+ }else{
+  target=nx.a*MS;const w=work(t,nx.a-1);
+  txt('wkTitle',nx.wk?'الويكند القادم بعد':isWk(nx.a)?`${nx.e} الويكند القادم يفتتح ${nx.n}`:`${nx.e} أقرب راحة: ${nx.n}`);
+  txt('wkSub',`${wd(w)} مع اليوم، ثم ${DAYS[parts(nx.a).w]} ${dm(nx.a)}`);
+ }
+ /* الإجازة القادمة */
+ const h=HOL.find(x=>x.a>t);
+ $('next').innerHTML=h?`<div><span class="soft">الإجازة القادمة</span><h2>${h.e} ${h.n}</h2><span class="soft">${range(h.a,h.b)}${h.b===Infinity?'':`، ${dy(h.b-h.a+1)}`}</span></div><aside><b class="num" id="nextN">${work(t,h.a-1)}</b>${unit(work(t,h.a-1),'أيام عمل','يوم عمل')}</aside>`
+  :`<div><h2>☀️ صيف جميل</h2><span class="soft">أتممتِ ${TOTAL} أيام عمل. استمتعي بالصيف يا حنين.</span></div>`;
+ /* الإنجاز */
+ const s=sunday(t),wa=Math.max(s,BASE),wt=work(s,s+6),wn=work(s,Math.min(t-1,s+6)),wp=wt?Math.round(wn/wt*100):100;
+ txt('wPct',wp+'%');$('wBar').style.width=wp+'%';
+ txt('wTxt',wt?`${wn} من ${wt} أيام عمل مكتملة`:'أسبوع راحة كامل');
+ const rem=work(Math.max(t,BASE),LAST),dn=TOTAL-rem,yp=dn/TOTAL*100;
+ txt('yPct',Math.floor(yp)+'%');$('yBar').style.width=yp+'%';
+ txt('yTxt',`${dn} من ${TOTAL} أيام عمل منذ 28 ديسمبر`);
+ const left=WK.filter(x=>x.b>=t).length;
+ txt('wkLeft',left);txt('wkLeftTxt',`${unit(left,'ويكندات','ويكند')} حتى نهاية العام، غير الويكندات الواقعة داخل الإجازات`);
+ /* محطات الراحة */
+ const st=STOPS.filter(x=>x.b>=t),hl=st.filter(x=>!x.wk).length;
+ txt('stopsSum',`${wk(left)} و${pl(hl,'إجازة واحدة','إجازتان','إجازات','إجازة')}، دون تكرار المتداخل بينها`);
+ $('stops').innerHTML=(open?st:st.slice(0,5)).map(x=>{const on=t>=x.a;
+  return`<div class="stop"><div class="num">${on?'الآن':`${x.a-t}<small>${unit(x.a-t,'أيام','يومًا')}</small>`}</div><div><h3>${x.wk?'ويكند':`${x.e} ${x.n}`}</h3><span class="soft">${range(x.a,x.b)}${on?'':`، قبله ${wd(work(t,x.a-1))}`.replace('قبله',x.wk?'قبله':'قبلها')}</span></div></div>`}).join('');
+ $('more').hidden=st.length<=5;txt('more',open?'عرض أقل':`عرض الكل (${st.length})`);
+ /* مسار الإجازات */
+ $('total').innerHTML=rem?`<b class="num">${rem}</b>${unit(rem,'أيام عمل','يوم عمل')} حتى إجازة الصيف`:`<b class="num">☀️</b>اكتمل العام: ${TOTAL} أيام عمل`;
+ $('path').innerHTML=HOL.map((x,i)=>{
+  const a=i?HOL[i-1].b+1:BASE,b=x.a-1,all=work(a,b),r=work(Math.max(a,t),b),cum=work(Math.max(t,BASE),b),on=t>=x.a&&t<=x.b,past=t>x.b;
+  const ws=WK.filter(w=>w.a>=a&&w.b<=b).length, from=i?`بين ${HOL[i-1].n} و${x.n}`:`من 28 ديسمبر حتى ${x.n}`;
+  return`<div class="leg" aria-label="${from}"><span><b>${wd(all)}</b> و${wk(ws).replace(/^0 ويكند$/,'لا ويكند')}${r===0?'، اكتملت':r<all?`، باقي ${r}`:''}</span></div>
+  <article class="glass hol-card ${past?'past':''} ${x===h?'up':''}" data-cum="${cum}" data-gap="${all}" data-rem="${r}"><div class="head"><span class="ico">${x.e}</span><div><h2>${x.n}</h2><span class="soft">${range(x.a,x.b)}${x.b===Infinity?' حتى نهاية العام':`، ${dy(x.b-x.a+1)}`}</span></div><aside>${on?'<b class="num" style="font-size:24px">الآن</b>':past?'مضت<br>بجمالها':`<b class="num">${cum}</b>${unit(cum,'أيام عمل','يوم عمل')}<br>من اليوم`}</aside></div></article>`}).join('');
+ /* الرحلة */
+ $('tripCount').innerHTML=t<TRIP?`<b class="num">${TRIP-t}</b>${unit(TRIP-t,'أيام','يومًا')} على موعد السفر المقترح`:t<=BACK?`<h2>اليوم ${t-TRIP+1} من موعد الرحلة</h2>استمتعي بكل لحظة`:'<h2>مضى موعد الرحلة</h2>وكل حلم جميل يمكن أن يتجدد';
+ drawWeek();drawMonth();
+}
+function tick(){
+ const n=nowR(),t=Math.floor(n/MS),hr=Math.floor(n%MS/36e5);
+ if(t!==T){T=t;wOff=mOff=0;selW=selM=null;drawAll()}
+ txt('hello',(hr>=4&&hr<12?'صباح الخير':'مساء الخير')+' يا حنين');
+ if(target){const s=Math.max(0,Math.ceil((target-n)/1000)),z=x=>String(x).padStart(2,'0');
+  txt('cd',Math.floor(s/86400));txt('ch',z(Math.floor(s/3600)%24));txt('cm',z(Math.floor(s/60)%60));txt('cs',z(s%60))}
+}
+/* ===== التفاعل ===== */
+const VIEWS=['home','calendar','holidays','trip'];
+function go(v){if(!VIEWS.includes(v))v='home';
+ for(const x of VIEWS)$('v-'+x).hidden=x!==v;
+ document.querySelectorAll('#tabs button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+$('week').onclick=e=>{const b=e.target.closest('.day');if(b){selW=+b.dataset.n;drawWeek()}};
+$('month').onclick=e=>{const b=e.target.closest('.day');if(b){selM=+b.dataset.n;drawMonth()}};
+const moveW=d=>{if((d<0?$('wPrev'):$('wNext')).disabled)return;wOff+=d;selW=null;drawWeek(d)};
+const moveM=d=>{if((d<0?$('mPrev'):$('mNext')).disabled)return;mOff+=d;selM=null;drawMonth(d)};
+$('wPrev').onclick=()=>moveW(-1);$('wNext').onclick=()=>moveW(1);$('wNow').onclick=()=>{wOff=0;selW=null;drawWeek()};
+$('mPrev').onclick=()=>moveM(-1);$('mNext').onclick=()=>moveM(1);$('mNow').onclick=()=>{mOff=0;selM=null;drawMonth()};
+$('more').onclick=()=>{open=!open;drawAll()};
+/* السحب: الاتجاه العربي، السحب لليمين يعرض التالي */
+for(const[id,f]of[['week',moveW],['month',moveM]]){let x=0,y=0;
+ $(id).addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+ $(id).addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dyy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dyy))f(dx>0?1:-1)},{passive:true})}
+drawAll();tick();go('home');
+setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});addEventListener('pageshow',tick);
+/* العمل دون اتصال (في النسخة المثبتة فقط) */
+try{if('serviceWorker'in navigator&&location.protocol.startsWith('http')&&!/claude/.test(location.hostname))
+ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offline').hidden=false}).catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
