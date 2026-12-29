@@ -43,6 +43,9 @@ main{max-width:540px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .top{margin-bottom:18px;text-shadow:0 1px 12px rgba(8,10,24,.75)}
 .top h1{font-size:34px;margin-top:2px}
+main{position:relative}
+#gear{position:absolute;z-index:2;top:calc(20px + env(safe-area-inset-top,0px));inset-inline-end:max(18px,env(safe-area-inset-left,0px));background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#gear svg{width:22px}.top{padding-inline-end:56px}
 .view>*{animation:rise .5s cubic-bezier(.2,.75,.25,1) backwards}
 .view>:nth-child(2){animation-delay:.05s}.view>:nth-child(3){animation-delay:.1s}.view>:nth-child(4){animation-delay:.15s}.view>:nth-child(n+5){animation-delay:.2s}
 @keyframes rise{from{transform:translateY(18px)}}
@@ -53,6 +56,7 @@ main{max-width:540px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px
 <body>
 <img id="photo" src="rain.jpg" alt="" aria-hidden="true"><div id="veil"></div>
 <main>
+<button class="nav" id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg></button>
 
 <!-- اليوم -->
 <style>
@@ -147,46 +151,58 @@ main{max-width:540px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px
 .sum{text-align:center}.sum .num{display:block;font-size:64px;color:var(--gold);margin-bottom:4px}
 </style>
 <section class="view" id="v-holidays" hidden>
-  <header class="top"><h1>إجازات 2027</h1><p>آخر يوم دوام: الثلاثاء 29 يونيو 2027</p></header>
+  <header class="top"><h1 id="holTitle"></h1><p id="holSub"></p></header>
   <div class="glass sum" id="total"></div>
   <div id="path"></div>
 </section>
 
 <!-- السفر -->
 <style>
-.card-trip{padding:0;overflow:hidden;background:rgba(17,27,52,.72)}
-.card-trip svg{display:block;width:100%;height:auto}
+#veil::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;background:linear-gradient(180deg,#17386b 0,#24639a 26%,#3f97b5 52%,#f0ad84 82%,#f8cf8d)}
+body[data-view=trip] #veil::after{opacity:1}
+.card-trip{padding:0;overflow:hidden;background:rgba(17,34,66,.84)}
+.shot{position:relative;overflow:hidden;aspect-ratio:8/5;background:linear-gradient(180deg,#2f7fb8,#6cbcd6 60%,#8fd3dc)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot>svg{position:absolute;inset:0;width:100%;height:100%}
+.shot::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(rgba(23,70,120,0),rgba(20,52,100,.72));pointer-events:none}
+.shot .route{inset:auto 0 0;height:auto;z-index:1;pointer-events:none}
+.route .dash,.pass .dash{fill:none;stroke:#fdf4e3;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 8;animation:fly 1.6s linear infinite}
+.route .plane{animation:bob 3.4s ease-in-out infinite alternate}
+@keyframes fly{to{stroke-dashoffset:-10}}
+@keyframes bob{from{transform:translate(0,3px)}to{transform:translate(4px,-4px)}}
+#addPhoto{position:absolute;z-index:2;inset:0;width:100%;display:grid;place-content:center;justify-items:center}
+#addPhoto span{background:#17386b;border-radius:24px;padding:11px 20px;font-weight:600}
+#swapPhoto{position:absolute;z-index:2;top:12px;inset-inline-end:12px;background:rgba(17,34,66,.72)}
+#swapPhoto svg{width:21px}
 .trip{padding:20px}
 .trip h2{font-size:31px;direction:ltr;text-align:center}
-.draft{display:block;width:fit-content;margin:8px auto 0;font-size:14px;border:1px dashed var(--gold);color:var(--gold);border-radius:20px;padding:3px 14px}
+#tripDest{display:block;width:fit-content;max-width:100%;margin:4px auto 0;font:500 21px/1.5 var(--head);color:var(--gold);text-align:center;overflow-wrap:anywhere;min-height:44px}
+.draft{display:block;width:fit-content;margin:4px auto 0;font-size:14px;border:1px dashed var(--gold);color:var(--gold);border-radius:20px;padding:3px 14px}
+.draft.ok{border-style:solid}
 #tripCount{text-align:center;margin:20px 0}#tripCount .num{display:block;font-size:80px;color:var(--gold)}
+#tripCount h2{direction:rtl;font-size:26px}
 .pass{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;border-top:2px dashed var(--line);padding-top:18px;text-align:center}
 .pass b{display:block;font:700 21px/1.35 var(--head)}
-.pass svg{width:34px;color:var(--gold)}
+.pass svg{width:74px;color:var(--gold)}
+.pill{min-height:46px;border-radius:16px;border:1px solid var(--line);padding:0 18px}
+.pill.main{background:var(--gold);border-color:var(--gold);color:#2a2140;font-weight:600}
 </style>
 <section class="view" id="v-trip" hidden>
-  <header class="top"><h1>حلم الربيع</h1><p>شوارع قديمة، وقهوة على مهل</p></header>
+  <header class="top"><h1>العالم بانتظارك</h1><p>حقيبة خفيفة، وقلب متحمّس</p></header>
   <div class="glass card-trip">
-    <svg viewBox="0 0 400 250" role="img" aria-label="رسم لتلال توسكانا وقت الغروب مع أشجار السرو وبرج وقبة">
-      <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4379"/><stop offset=".62" stop-color="#d99a7a"/><stop offset="1" stop-color="#fbd793"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b6a82"/><stop offset="1" stop-color="#c58f80"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d4469"/><stop offset="1" stop-color="#6a5878"/></linearGradient></defs>
-      <path fill="url(#a)" d="M0 0h400v250H0z"/><circle cx="292" cy="128" r="30" fill="#fff0c9"/>
-      <path fill="#fff0c9" opacity=".3" d="M20 62c30-14 62-12 96-4 22 5 40 2 58-3-14 14-38 17-62 14-32-4-60-5-92-7zM232 42c26-9 52-8 82-1 18 4 34 1 50-3-14 12-34 14-54 11-28-3-52-5-78-7z"/>
-      <path fill="url(#b)" d="M0 158c50-26 96-22 146-8 60 17 98-20 156-18 40 1 70 12 98 22v96H0z"/>
-      <g><path fill="#6b4f63" d="M98 82h20v80H98z"/><path fill="#8d6872" d="M111 82h7v80h-7z"/><path fill="#6b4f63" d="M94 78h28v7H94zM97 78v-9h22v9z"/><path fill="#593f55" d="m95 69 13-20 13 20z"/><path fill="#2f3355" d="M104 90h8v13h-8z"/>
-      <path fill="#7b5b69" d="M126 124h84v44h-84z"/><path fill="#a4776f" d="M188 124h22v44h-22z"/><path fill="#b4614e" d="M136 124c0-29 14-44 32-44s32 15 32 44z"/><path fill="#d5846a" d="M176 81c15 4 24 18 24 43h-14c0-22-3-35-10-43z"/><path fill="#fdf0d4" d="M163 70h10v12h-10zM166.500 60h3v10h-3z"/><path fill="#2f3355" d="M140 168v-20a7 7 0 0 1 14 0v20zM163 168v-20a7 7 0 0 1 14 0v20z"/><path fill="#fbd793" d="M192 140h8v11h-8z"/></g>
-      <path fill="url(#c)" d="M0 184c58-26 112-20 168-8 74 16 130-18 232-4v78H0z"/>
-      <path fill="none" stroke="#fbd793" stroke-width="5" stroke-linecap="round" opacity=".85" d="M206 250c-6-22 48-28 42-44-4-10-26-12-22-22"/>
-      <path fill="#1d2747" d="M0 222c70-24 126-14 196-2 80 14 136-8 204-10v40H0z"/>
-      <g fill="#1a2140"><path d="M330 214c-10-36-6-78 4-100 10 22 14 64 4 100zM360 214c-9-30-6-62 3-82 10 20 13 52 4 82zM304 214c-7-24-5-48 3-64 8 16 10 40 4 64zM40 226c-9-32-6-66 4-88 10 22 13 56 4 88zM66 224c-7-22-5-46 3-60 8 14 10 38 4 60z"/></g>
-      <g fill="none" stroke="#e8b27e" stroke-width="2" opacity=".6"><path d="M338 122c5 24 6 56 1 86M367 140c4 20 5 44 1 68M48 146c5 22 5 48 1 74"/></g>
-      <path fill="none" stroke="#fdf4e3" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" d="M378 86C330 34 268 22 214 38"/><path fill="#fdf4e3" d="m204 41 17-10-3 7 9 3-9 2-2 8-4-7z"/>
-    </svg>
-    <div class="trip"><h2>My Italian Escape 🇮🇹</h2><span class="draft">موعد مقترح، ولا يوجد حجز مؤكد</span>
-      <div id="tripCount"></div>
-      <div class="pass"><div><span class="soft">السفر</span><b>1 مارس</b><span class="soft">الاثنين</span></div><div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12.500 5 11l3 1.500h4L8 5h2.500l6 7.500H20a1.800 1.800 0 0 1 0 0c1 0 2 .5 2 1.200s-1 1.300-2 1.300h-9z"/></svg><p class="soft">12 ليلة</p></div><div><span class="soft">العودة</span><b>13 مارس</b><span class="soft">السبت</span></div></div>
+    <div class="shot" id="shot">
+      <svg id="sky" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="318" cy="66" r="27" fill="#fff0c9"/><g fill="#fff" opacity=".75"><path d="M42 92a15 15 0 0 1 5-29 23 23 0 0 1 43-5 18 18 0 0 1 22 34zM262 128a12 12 0 0 1 3-23 19 19 0 0 1 36-4 15 15 0 0 1 21 27z"/><path opacity=".7" d="M-10 215a26 26 0 0 1 30-32 36 36 0 0 1 66-4 28 28 0 0 1 46 12 22 22 0 0 1 34 24zM250 222a22 22 0 0 1 24-28 32 32 0 0 1 58-5 28 28 0 0 1 46 8 20 20 0 0 1 32 25z"/></g></svg>
+      <img id="me" alt="صورتي الشخصية" hidden>
+      <svg class="route" viewBox="0 0 400 84" aria-hidden="true"><path class="dash" d="M372 66C300 78 180 74 72 34"/><circle cx="374" cy="66" r="5" fill="#f6cf85"/><g class="plane"><path fill="#fdf4e3" transform="translate(56 27) rotate(-68) scale(1.350) translate(-11.500 -12)" d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></g></svg>
+      <button id="addPhoto" data-photo><span>أضيفي صورتك</span></button>
+      <button class="nav" id="swapPhoto" data-photo aria-label="تغيير الصورة" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></svg></button>
+    </div>
+    <div class="trip"><h2>Next Adventure ✈️</h2><button id="tripDest" data-settings></button><span class="draft" id="tripState"></span>
+      <div id="tripCount" aria-live="polite"></div>
+      <div class="pass" id="pass"></div>
     </div>
   </div>
-  <div class="glass"><h2>داخل إجازة الربيع 🌷</h2><p>الرحلة كلها ضمن الإجازة (26 فبراير–13 مارس)، ويسبقها 3 أيام للاستعداد على مهل. العودة في آخر يوم إجازة، والدوام يبدأ في اليوم التالي، الأحد 14 مارس.</p></div>
+  <div class="glass" id="tripInfo"></div>
 </section>
 <p class="soft" id="offline" style="text-align:center;margin-top:18px" hidden>جاهز للعمل دون اتصال</p>
 </main>
@@ -204,6 +220,51 @@ main{max-width:540px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px
 <button data-go="trip"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M9 12v4M15 12v4"/></svg>السفر</button>
 </nav>
 
+<style>
+#settings{width:min(540px,100%);max-width:none;height:92vh;height:92dvh;max-height:none;margin:auto auto 0;padding:0;border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;background:#16264a;color:var(--cream);overflow:hidden}
+#settings::backdrop{background:rgba(8,12,28,.6)}
+#settings[open]{animation:rise .35s cubic-bezier(.2,.75,.25,1)}
+#form{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#form>header{padding:16px 20px;border-bottom:1px solid var(--line)}
+#fields{overflow-y:auto;overscroll-behavior:contain;padding:20px}
+#fields>section+section{margin-top:30px}
+#fields .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#fields label{display:block;font-size:14px;color:var(--soft)}
+#fields .wide{grid-column:1/-1}
+#fields input:not([type=checkbox],[type=range],[type=file]){display:block;width:100%;height:48px;margin-top:4px;padding:0 12px;font:400 16px Plex,sans-serif;color:var(--cream);background:rgba(253,244,227,.09);border:1px solid var(--line);border-radius:14px;-webkit-appearance:none;appearance:none;text-align:start}
+#fields input::-webkit-date-and-time-value{text-align:start}
+#settings input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+#fields input:disabled{opacity:.4}
+#fields .check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--cream)}
+#fields .check input{width:22px;height:22px;margin:0;accent-color:var(--gold);flex:none}
+#fields input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--gold)}
+#editor>div{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+#editor .name{grid-column:1/-1;display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px}
+.del{color:#ffb9a8;min-height:44px;padding:0 4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#form>footer{padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+#form>footer .row>*{flex:1}
+#err{color:#ffb9a8;font-size:15px}#err:not(:empty){margin-bottom:10px}
+</style>
+<input type="file" id="file" accept="image/*" hidden>
+<dialog id="settings" aria-labelledby="setTitle"><form id="form" novalidate>
+  <header class="row"><h2 id="setTitle">الإعدادات</h2><button type="button" class="nav" id="close" aria-label="إغلاق دون حفظ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div id="fields">
+    <section><h2>الرحلة</h2>
+      <div class="grid"><label class="wide">الوجهة<input id="fDest" maxlength="40" autocomplete="off" placeholder="إلى أين؟"></label>
+      <label>السفر<input type="date" id="fGo"></label><label>العودة<input type="date" id="fBack"></label></div>
+      <label class="check"><input type="checkbox" id="fOk">الحجز مؤكد</label>
+      <button type="button" class="del" id="delTrip">حذف الرحلة</button></section>
+    <section><h2>صورتي</h2><p class="soft">تُحفظ على هذا الجهاز فقط، ولا تُرفع إلى أي مكان.</p>
+      <div class="acts"><button type="button" class="pill" data-photo id="pick"></button><button type="button" class="del" id="delPhoto">حذف الصورة</button></div>
+      <label id="posBox" style="margin-top:12px">موضع الصورة، من أعلاها إلى أسفلها<input type="range" id="fPos" min="0" max="100"></label>
+      <p class="soft" id="photoMsg" role="status"></p></section>
+    <section><h2>الإجازات</h2><div id="editor"></div>
+      <div class="acts"><button type="button" class="pill" id="addHol">إضافة إجازة</button><button type="button" class="pill" id="reset">استعادة الإجازات الأصلية</button></div></section>
+  </div>
+  <footer><p id="err" role="alert"></p><div class="row"><button class="pill main">حفظ</button><button type="button" class="pill" id="cancel">إلغاء</button></div></footer>
+</form></dialog>
+
 <script>
 {
 /* ===== الحسابات: كل يوم رقم صحيح (أيام منذ 1970) بتوقيت السعودية UTC+3 ===== */
@@ -215,21 +276,57 @@ const parts=n=>{const x=new Date(n*MS);return{y:x.getUTCFullYear(),m:x.getUTCMon
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const SHORT=['أحد','اثنين','ثلاثا','أربعا','خميس','جمعة','سبت'];
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const BASE=D(2026,12,28), LAST=D(2027,6,29), TRIP=D(2027,3,1), BACK=D(2027,3,13);
-const HOL=[
- {e:'❄️',n:'إجازة الشتاء',a:D(2027,1,8),b:D(2027,1,16)},
- {e:'☕',n:'استراحة الشتاء',a:D(2027,2,19),b:D(2027,2,22)},
- {e:'🌷',n:'إجازة الربيع',a:D(2027,2,26),b:D(2027,3,13)},
- {e:'🌿',n:'استراحة أواخر الربيع',a:D(2027,5,13),b:D(2027,5,22)},
- {e:'☀️',n:'إجازة الصيف',a:D(2027,6,30),b:Infinity}];
+const BASE=D(2026,12,28), MAXD=D(2036,12,31);
+/* ===== إعدادات المستخدمة: محفوظة على الجهاز فقط ===== */
+const KEY='ijazati-settings', PHOTO='ijazati-photo', POS='ijazati-photo-pos';
+const DEFAULTS={trip:{dest:'',go:'2027-03-01',back:'2027-03-13',ok:false},hol:[
+ {e:'❄️',n:'إجازة الشتاء',a:'2027-01-08',b:'2027-01-16'},
+ {e:'☕',n:'استراحة الشتاء',a:'2027-02-19',b:'2027-02-22'},
+ {e:'🌷',n:'إجازة الربيع',a:'2027-02-26',b:'2027-03-13'},
+ {e:'🌿',n:'استراحة أواخر الربيع',a:'2027-05-13',b:'2027-05-22'},
+ {e:'☀️',n:'إجازة الصيف',a:'2027-06-30',b:null}]};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const store=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch(e){return false}};
+const iso=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x||'');return m?D(+m[1],+m[2],+m[3]):NaN};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+/* يعيد رسالة الخطأ، أو نصًا فارغًا إذا كانت الإعدادات سليمة */
+function check(c){
+ const bad=n=>!(n>=BASE&&n<=MAXD), t=c.trip;
+ if(t){const a=iso(t.go),b=iso(t.back);
+  if(isNaN(a)||isNaN(b))return'اختاري تاريخ السفر وتاريخ العودة، أو احذفي الرحلة.';
+  if(bad(a)||bad(b))return'تاريخ الرحلة يجب أن يكون بين 28 ديسمبر 2026 ونهاية 2036.';
+  if(b<a)return'تاريخ العودة يسبق تاريخ السفر.'}
+ const hs=c.hol.map(h=>({n:h.n,a:iso(h.a),b:h.b===null?Infinity:iso(h.b)})).sort((x,y)=>x.a-y.a);
+ for(const h of hs){
+  if(!h.n)return'اكتبي اسمًا لكل إجازة.';
+  if(isNaN(h.a)||isNaN(h.b))return`أكملي تواريخ «${h.n}».`;
+  if(bad(h.a)||h.b!==Infinity&&bad(h.b))return`تواريخ «${h.n}» يجب أن تكون بين 28 ديسمبر 2026 ونهاية 2036.`;
+  if(h.b<h.a)return`نهاية «${h.n}» تسبق بدايتها.`}
+ for(let i=1;i<hs.length;i++)if(hs[i].a<=hs[i-1].b)return`«${hs[i-1].n}» و«${hs[i].n}» متداخلتان في التواريخ.`;
+ return'';
+}
+let conf=DEFAULTS;
+const readConf=()=>{try{const c=JSON.parse(load(KEY));conf=c&&!check(c)?c:DEFAULTS}catch(e){conf=DEFAULTS}};
+readConf();
+let HOL,LAST,LASTW,TRIP,BACK,DEST,END,OPEN,WK,STOPS,TOTAL;
 const isWk=n=>{const w=parts(n).w;return w===5||w===6};
 const holOf=n=>HOL.find(h=>n>=h.a&&n<=h.b);
 const isWork=n=>!isWk(n)&&!holOf(n);
 const work=(a,b)=>{let c=0;for(let i=a;i<=b;i++)if(isWork(i))c++;return c};
-/* ويكندات مستقلة فقط: المتداخلة مع إجازة تُحسب ضمن الإجازة مرة واحدة */
-const WK=[];for(let i=BASE;i<=LAST;i++)if(parts(i).w===5&&!holOf(i)&&!holOf(i+1))WK.push({e:'🌙',n:'ويكند',a:i,b:i+1,wk:true});
-const STOPS=[...WK,...HOL].sort((x,y)=>x.a-y.a);
-const TOTAL=work(BASE,LAST);
+/* تُعاد كلما تغيرت الإعدادات أو اليوم */
+function build(){
+ HOL=conf.hol.map(h=>({e:h.e||'🌴',n:h.n,a:iso(h.a),b:h.b===null?Infinity:iso(h.b)})).sort((x,y)=>x.a-y.a);
+ TRIP=conf.trip?iso(conf.trip.go):null;BACK=conf.trip?iso(conf.trip.back):null;DEST=conf.trip?conf.trip.dest:'';
+ const z=HOL[HOL.length-1];OPEN=!!z&&z.b===Infinity;
+ LAST=z?z.a-1:D(2027,6,29);
+ LASTW=LAST;while(LASTW>BASE&&!isWork(LASTW))LASTW--;
+ END=Math.max(D(2027,12,31),T,BACK||0,...HOL.map(h=>h.b===Infinity?h.a:h.b));
+ /* ويكندات مستقلة فقط: المتداخلة مع إجازة تُحسب ضمن الإجازة مرة واحدة */
+ const all=[];for(let i=BASE;i<=(OPEN?LAST:END+14);i++)if(parts(i).w===5&&!holOf(i)&&!holOf(i+1))all.push({e:'🌙',n:'ويكند',a:i,b:i+1,wk:true});
+ WK=all.filter(w=>w.a<=LAST);
+ STOPS=[...all,...HOL].sort((x,y)=>x.a-y.a);
+ TOTAL=work(BASE,LAST);
+}
 
 /* ===== صياغة عربية ===== */
 const pl=(n,one,two,few,many)=>n===0?`0 ${many}`:n===1?one:n===2?two:n%100>=3&&n%100<=10?`${n} ${few}`:`${n} ${many}`;
@@ -253,14 +350,15 @@ const sunday=n=>n-parts(n).w;
 function describe(n){
  const h=holOf(n), t=T, rel=n>=t?` (${away(n,t)})`:'';
  let s;
- if(h)s=`${h.e} ${h.n}${n===TRIP?'، والسفر المقترح إلى إيطاليا':n===BACK?'، والعودة المقترحة من إيطاليا':n>TRIP&&n<BACK?'، ضمن رحلة إيطاليا المقترحة':''}`;
+ if(h)s=`${esc(h.e)} ${esc(h.n)}`;
  else if(isWk(n))s='ويكند، وقت لك';
- else if(n===LAST)s='آخر يوم دوام في العام';
- else {const st=STOPS.find(x=>x.a>n);s=`يوم عمل، و${st.wk?'الويكند':st.n} ${away(st.a,n)}${n===t?'':' منه'}`}
+ else if(n===LASTW&&OPEN)s='آخر يوم دوام في العام';
+ else {const st=STOPS.find(x=>x.a>n);s='يوم عمل'+(st?`، و${st.wk?'الويكند':esc(st.n)} ${away(st.a,n)}${n===t?'':' منه'}`:'')}
+ if(TRIP!==null&&n>=TRIP&&n<=BACK)s+=n===TRIP?`، ويوم السفر${DEST?` إلى ${esc(DEST)}`:''} ✈️`:n===BACK?'، ويوم العودة من الرحلة':'، ضمن رحلتك';
  return`<b>${full(n)}</b>${rel}<br><span class="soft">${s}</span>`;
 }
 const cell=(n,sel,name)=>{const r=isWk(n),h=holOf(n);
- return`<button class="day ${r?'rest':h?'hol':''} ${n===T?'today':''} ${n<T?'gone':''} ${n===sel?'sel':''}" data-n="${n}" aria-label="${full(n)}">${name?`<span>${SHORT[parts(n).w]}</span>`:''}<b>${parts(n).d}</b>${name?`<i>${h?h.e:''}</i>`:''}</button>`};
+ return`<button class="day ${r?'rest':h?'hol':''} ${n===T?'today':''} ${n<T?'gone':''} ${n===sel?'sel':''}" data-n="${n}" aria-label="${full(n)}">${name?`<span>${SHORT[parts(n).w]}</span>`:''}<b>${parts(n).d}</b>${name?`<i>${h?esc(h.e):''}</i>`:''}</button>`};
 
 function drawWeek(dir){
  const s=sunday(T)+wOff*7, sel=selW??(wOff?s:T);
@@ -268,7 +366,7 @@ function drawWeek(dir){
  txt('wRange',wOff?`${range(s,s+6)}، اضغطي للعودة`:range(s,s+6));
  $('week').innerHTML=[0,1,2,3,4,5,6].map(i=>cell(s+i,selW,1)).join('');
  $('weekNote').innerHTML=describe(sel);
- $('wPrev').disabled=s<=sunday(BASE);$('wNext').disabled=s>=D(2027,12,19);
+ $('wPrev').disabled=s<=sunday(BASE);$('wNext').disabled=s+7>END;
  slide('week',dir);
 }
 function drawMonth(dir){
@@ -277,17 +375,17 @@ function drawMonth(dir){
  txt('mTitle',`${MON[m]} ${y}`);
  $('month').innerHTML='<span></span>'.repeat(parts(a).w)+Array.from({length:len},(_,i)=>cell(a+i,selM)).join('');
  $('monthNote').innerHTML=describe(selM??(mOff?a:T));
- $('mPrev').disabled=a<=D(2026,12,1);$('mNext').disabled=a>=D(2027,12,1);
+ $('mPrev').disabled=a<=D(2026,12,1);$('mNext').disabled=a+len>END;
  slide('month',dir);
 }
 function slide(id,dir){if(!dir||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  $(id).animate([{opacity:0,transform:`translateX(${dir*-28}px)`},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.75,.25,1)'})}
 
 function drawAll(){
- const t=T;
+ build();const t=T;
  txt('date',full(t));txt('quote',QUOTES[((t-BASE)%QUOTES.length+QUOTES.length)%QUOTES.length]);
  /* أقرب ويكند أو راحة */
- const cur=STOPS.find(x=>t>=x.a&&t<=x.b), nx=STOPS.find(x=>x.a>t);
+ const cur=STOPS.find(x=>t>=x.a&&t<=x.b)||(isWk(t)?{wk:true,a:t,b:t}:null), nx=STOPS.find(x=>x.a>t);
  $('clock').hidden=!!cur;$('restMsg').hidden=!cur;target=null;
  if(cur){
   txt('wkTitle',cur.wk?'حلّ الويكند':`${cur.e} أنتِ في ${cur.n}`);
@@ -300,33 +398,53 @@ function drawAll(){
  }
  /* الإجازة القادمة */
  const h=HOL.find(x=>x.a>t);
- $('next').innerHTML=h?`<div><span class="soft">الإجازة القادمة</span><h2>${h.e} ${h.n}</h2><span class="soft">${range(h.a,h.b)}${h.b===Infinity?'':`، ${dy(h.b-h.a+1)}`}</span></div><aside><b class="num" id="nextN">${work(t,h.a-1)}</b>${unit(work(t,h.a-1),'أيام عمل','يوم عمل')}</aside>`
-  :`<div><h2>☀️ صيف جميل</h2><span class="soft">أتممتِ ${TOTAL} أيام عمل. استمتعي بالصيف يا حنين.</span></div>`;
+ $('next').innerHTML=h?`<div><span class="soft">الإجازة القادمة</span><h2>${esc(h.e)} ${esc(h.n)}</h2><span class="soft">${range(h.a,h.b)}${h.b===Infinity?'':`، ${dy(h.b-h.a+1)}`}</span></div><aside><b class="num" id="nextN">${work(t,h.a-1)}</b>${unit(work(t,h.a-1),'أيام عمل','يوم عمل')}</aside>`
+  :OPEN?`<div><h2>☀️ صيف جميل</h2><span class="soft">أتممتِ ${TOTAL} ${unit(TOTAL,'أيام عمل','يوم عمل')}. استمتعي بالصيف يا حنين.</span></div>`
+  :'<div><h2>🌴 ما إجازتك القادمة؟</h2><span class="soft">أضيفيها من الإعدادات ليبدأ العد.</span></div>';
  /* الإنجاز */
  const s=sunday(t),wa=Math.max(s,BASE),wt=work(s,s+6),wn=work(s,Math.min(t-1,s+6)),wp=wt?Math.round(wn/wt*100):100;
  txt('wPct',wp+'%');$('wBar').style.width=wp+'%';
  txt('wTxt',wt?`${wn} من ${wt} أيام عمل مكتملة`:'أسبوع راحة كامل');
- const rem=work(Math.max(t,BASE),LAST),dn=TOTAL-rem,yp=dn/TOTAL*100;
+ const rem=work(Math.max(t,BASE),LAST),dn=TOTAL-rem,yp=TOTAL?dn/TOTAL*100:100;
  txt('yPct',Math.floor(yp)+'%');$('yBar').style.width=yp+'%';
- txt('yTxt',`${dn} من ${TOTAL} أيام عمل منذ 28 ديسمبر`);
+ txt('yTxt',`${dn} من ${TOTAL} ${unit(TOTAL,'أيام عمل','يوم عمل')} منذ 28 ديسمبر`);
  const left=WK.filter(x=>x.b>=t).length;
- txt('wkLeft',left);txt('wkLeftTxt',`${unit(left,'ويكندات','ويكند')} حتى نهاية العام، غير الويكندات الواقعة داخل الإجازات`);
+ txt('wkLeft',left);txt('wkLeftTxt',`${unit(left,'ويكندات','ويكند')} ${OPEN||!HOL.length?'حتى نهاية العام':`حتى ${HOL[HOL.length-1].n}`}، غير الويكندات الواقعة داخل الإجازات`);
  /* محطات الراحة */
  const st=STOPS.filter(x=>x.b>=t),hl=st.filter(x=>!x.wk).length;
- txt('stopsSum',`${wk(left)} و${pl(hl,'إجازة واحدة','إجازتان','إجازات','إجازة')}، دون تكرار المتداخل بينها`);
+ txt('stopsSum',`${wk(st.length-hl)} و${pl(hl,'إجازة واحدة','إجازتان','إجازات','إجازة')}، دون تكرار المتداخل بينها`);
  $('stops').innerHTML=(open?st:st.slice(0,5)).map(x=>{const on=t>=x.a;
-  return`<div class="stop"><div class="num">${on?'الآن':`${x.a-t}<small>${unit(x.a-t,'أيام','يومًا')}</small>`}</div><div><h3>${x.wk?'ويكند':`${x.e} ${x.n}`}</h3><span class="soft">${range(x.a,x.b)}${on?'':`، قبله ${wd(work(t,x.a-1))}`.replace('قبله',x.wk?'قبله':'قبلها')}</span></div></div>`}).join('');
+  return`<div class="stop"><div class="num">${on?'الآن':`${x.a-t}<small>${unit(x.a-t,'أيام','يومًا')}</small>`}</div><div><h3>${x.wk?'ويكند':`${esc(x.e)} ${esc(x.n)}`}</h3><span class="soft">${range(x.a,x.b)}${on?'':`، قبله ${wd(work(t,x.a-1))}`.replace('قبله',x.wk?'قبله':'قبلها')}</span></div></div>`}).join('');
  $('more').hidden=st.length<=5;txt('more',open?'عرض أقل':`عرض الكل (${st.length})`);
  /* مسار الإجازات */
- $('total').innerHTML=rem?`<b class="num">${rem}</b>${unit(rem,'أيام عمل','يوم عمل')} حتى إجازة الصيف`:`<b class="num">☀️</b>اكتمل العام: ${TOTAL} أيام عمل`;
+ const z=HOL[HOL.length-1],ys=HOL.map(x=>parts(x.a).y),y0=Math.min(...ys),y1=Math.max(...ys);
+ txt('holTitle',!z?'الإجازات':y0===y1?`إجازات ${y0}`:`إجازات ${y0}–${y1}`);
+ txt('holSub',!z?'مساحة تنتظر خططك الجميلة':`${OPEN?'آخر يوم دوام':`آخر يوم عمل قبل ${z.n}`}: ${full(LASTW)}`);
+ $('total').innerHTML=!z?'<b class="num">🌴</b>أضيفي أول إجازة من الإعدادات':rem?`<b class="num">${rem}</b>${unit(rem,'أيام عمل','يوم عمل')} حتى ${esc(z.n)}`:`<b class="num">☀️</b>${OPEN?'اكتمل العام':'اكتمل العد'}: ${TOTAL} ${unit(TOTAL,'أيام عمل','يوم عمل')}`;
  $('path').innerHTML=HOL.map((x,i)=>{
   const a=i?HOL[i-1].b+1:BASE,b=x.a-1,all=work(a,b),r=work(Math.max(a,t),b),cum=work(Math.max(t,BASE),b),on=t>=x.a&&t<=x.b,past=t>x.b;
   const ws=WK.filter(w=>w.a>=a&&w.b<=b).length, from=i?`بين ${HOL[i-1].n} و${x.n}`:`من 28 ديسمبر حتى ${x.n}`;
-  return`<div class="leg" aria-label="${from}"><span><b>${wd(all)}</b> و${wk(ws).replace(/^0 ويكند$/,'لا ويكند')}${r===0?'، اكتملت':r<all?`، باقي ${r}`:''}</span></div>
-  <article class="glass hol-card ${past?'past':''} ${x===h?'up':''}" data-cum="${cum}" data-gap="${all}" data-rem="${r}"><div class="head"><span class="ico">${x.e}</span><div><h2>${x.n}</h2><span class="soft">${range(x.a,x.b)}${x.b===Infinity?' حتى نهاية العام':`، ${dy(x.b-x.a+1)}`}</span></div><aside>${on?'<b class="num" style="font-size:24px">الآن</b>':past?'مضت<br>بجمالها':`<b class="num">${cum}</b>${unit(cum,'أيام عمل','يوم عمل')}<br>من اليوم`}</aside></div></article>`}).join('');
+  return`<div class="leg" aria-label="${esc(from)}"><span><b>${wd(all)}</b> و${wk(ws).replace(/^0 ويكند$/,'لا ويكند')}${r===0?'، اكتملت':r<all?`، باقي ${r}`:''}</span></div>
+  <article class="glass hol-card ${past?'past':''} ${x===h?'up':''}" data-cum="${cum}" data-gap="${all}" data-rem="${r}"><div class="head"><span class="ico">${esc(x.e)}</span><div><h2>${esc(x.n)}</h2><span class="soft">${range(x.a,x.b)}${x.b===Infinity?' حتى نهاية العام':`، ${dy(x.b-x.a+1)}`}</span></div><aside>${on?'<b class="num" style="font-size:24px">الآن</b>':past?'مضت<br>بجمالها':`<b class="num">${cum}</b>${unit(cum,'أيام عمل','يوم عمل')}<br>من اليوم`}</aside></div></article>`}).join('');
  /* الرحلة */
- $('tripCount').innerHTML=t<TRIP?`<b class="num">${TRIP-t}</b>${unit(TRIP-t,'أيام','يومًا')} على موعد السفر المقترح`:t<=BACK?`<h2>اليوم ${t-TRIP+1} من موعد الرحلة</h2>استمتعي بكل لحظة`:'<h2>مضى موعد الرحلة</h2>وكل حلم جميل يمكن أن يتجدد';
+ drawTrip();
  drawWeek();drawMonth();
+}
+function drawTrip(){
+ const t=T,has=TRIP!==null,ok=has&&conf.trip.ok;
+ $('tripState').hidden=$('pass').hidden=$('tripInfo').hidden=!has;
+ txt('tripDest',!has?'أضيفي رحلتك القادمة':DEST||'إلى أين هذه المرة؟');
+ if(!has){$('tripCount').innerHTML='<h2>كل مغامرة تبدأ بفكرة</h2>اختاري الوجهة والموعد، وسيبدأ العد';return}
+ txt('tripState',ok?'الحجز مؤكد':'موعد مقترح، ولا يوجد حجز مؤكد');$('tripState').classList.toggle('ok',ok);
+ $('tripCount').innerHTML=t<TRIP?`<b class="num">${TRIP-t}</b>${unit(TRIP-t,'أيام','يومًا')} على موعد السفر${ok?'':' المقترح'}`:t<=BACK?`<h2>اليوم ${t-TRIP+1} من موعد الرحلة</h2>استمتعي بكل لحظة`:'<h2>مضى موعد الرحلة</h2>وكل حلم جميل يمكن أن يتجدد';
+ const end=(l,n)=>`<div><span class="soft">${l}</span><b>${dm(n)}</b><span class="soft">${DAYS[parts(n).w]}</span></div>`;
+ $('pass').innerHTML=end('السفر',TRIP)+`<div><svg viewBox="0 0 74 26" aria-hidden="true"><path class="dash" d="M70 20C54 8 42 8 26 11"/><path fill="currentColor" transform="translate(14 13) rotate(-90) translate(-11.500 -12)" d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg><p class="soft">${BACK>TRIP?pl(BACK-TRIP,'ليلة واحدة','ليلتان','ليالٍ','ليلة'):'رحلة يوم واحد'}</p></div>`+end('العودة',BACK);
+ const h=holOf(TRIP),off=work(TRIP,BACK);
+ let back=BACK+1;while(back<BACK+400&&!isWork(back))back++;
+ const start=back<BACK+400?` والدوام يبدأ ${DAYS[parts(back).w]} ${dm(back)}.`:'';
+ if(h&&BACK<=h.b){const pre=TRIP-h.a,post=h.b-BACK;
+  $('tripInfo').innerHTML=`<h2>داخل ${esc(h.n)} ${esc(h.e)}</h2><p>الرحلة كلها ضمن الإجازة (${range(h.a,h.b)})${pre?`، ويسبقها ${pl(pre,'يوم واحد','يومان','أيام','يومًا')} للاستعداد على مهل`:''}. ${post===0?'العودة في آخر يوم إجازة،':post===Infinity?'وبعد العودة ما زالت الإجازة مستمرة.':`وبعد العودة ${pl(post,'يوم واحد','يومان','أيام','يومًا')} للراحة،`}${start}</p>`;
+ }else $('tripInfo').innerHTML=`<h2>${off?'رتّبي أيام الرحلة':'رحلة في أيام راحتك'}</h2><p>${off?`ضمن الرحلة ${wd(off)} خارج إجازاتك المسجلة.`:'لا تتقاطع الرحلة مع أي يوم عمل.'}${start?` بعد العودة،${start}`.replace('، وا','، ا'):''}</p>`;
 }
 function tick(){
  const n=nowR(),t=Math.floor(n/MS),hr=Math.floor(n%MS/36e5);
@@ -337,7 +455,7 @@ function tick(){
 }
 /* ===== التفاعل ===== */
 const VIEWS=['home','calendar','holidays','trip'];
-function go(v){if(!VIEWS.includes(v))v='home';
+function go(v){if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;
  for(const x of VIEWS)$('v-'+x).hidden=x!==v;
  document.querySelectorAll('#tabs button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  scrollTo(0,0)}
@@ -353,7 +471,66 @@ $('more').onclick=()=>{open=!open;drawAll()};
 for(const[id,f]of[['week',moveW],['month',moveM]]){let x=0,y=0;
  $(id).addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
  $(id).addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dyy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dyy))f(dx>0?1:-1)},{passive:true})}
-drawAll();tick();go('home');
+/* ===== الصورة: تُصغَّر وتُحفظ على الجهاز فقط، ولا تُرسل لأي خادم ===== */
+function drawPhoto(){
+ const p=load(PHOTO),pos=load(POS)??'30',has=!!p;
+ $('me').hidden=$('swapPhoto').hidden=$('delPhoto').hidden=$('posBox').hidden=!has;
+ $('sky').style.display=has?'none':'';$('addPhoto').hidden=has;
+ txt('pick',has?'تغيير الصورة':'اختيار صورة');$('fPos').value=pos;$('me').style.objectPosition=`50% ${pos}%`;
+ if(has){if($('me').src!==p)$('me').src=p}else{$('me').removeAttribute('src');$('shot').style.aspectRatio=''}
+}
+/* الإطار يتبع أبعاد الصورة ضمن حدود تناسب البطاقة */
+$('me').onload=()=>{$('shot').style.aspectRatio=Math.min(1.6,Math.max(1,$('me').naturalWidth/$('me').naturalHeight))};
+const say=m=>{txt('photoMsg',m);if(m&&!$('settings').open){openSettings();$('photoMsg').scrollIntoView({block:'center'})}};
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ const u=URL.createObjectURL(f);let data;
+ try{const im=new Image();im.src=u;await im.decode();
+  const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+  const x=c.getContext('2d');x.fillStyle='#24639a';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  data=c.toDataURL('image/jpeg',.85);
+ }catch(e){}finally{URL.revokeObjectURL(u);$('file').value=''}
+ if(!data)return say('تعذّر فتح هذه الصورة. جرّبي صورة أخرى بصيغة JPG أو PNG.');
+ if(!store(PHOTO,data))return say('لم تُحفظ الصورة لأن مساحة التخزين على الجهاز لا تكفي أو غير متاحة.');
+ store(POS,'30');say('');drawPhoto();keep();
+};
+$('delPhoto').onclick=()=>{store(PHOTO,null);store(POS,null);drawPhoto()};
+$('fPos').oninput=()=>{store(POS,$('fPos').value);$('me').style.objectPosition=`50% ${$('fPos').value}%`};
+const keep=()=>{try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}};
+
+/* ===== نافذة الإعدادات ===== */
+const LIM='min="2026-12-28" max="2036-12-31"';
+for(const i of['fGo','fBack']){$(i).min='2026-12-28';$(i).max='2036-12-31'}
+const holRow=h=>{const d=document.createElement('div');
+ d.innerHTML=`<div class="grid"><div class="name"><label>الرمز<input data-f="e" maxlength="8" value="${esc(h.e)}"></label><label>الاسم<input data-f="n" maxlength="40" autocomplete="off" value="${esc(h.n)}"></label></div><label>البداية<input type="date" data-f="a" ${LIM} value="${h.a}"></label><label>النهاية<input type="date" data-f="b" ${LIM} value="${h.b||''}" ${h.b===null?'disabled':''}></label></div><div class="row"><label class="check"><input type="checkbox" data-f="open" ${h.b===null?'checked':''}>دون تاريخ نهاية</label><button type="button" class="del">حذف</button></div>`;
+ return d};
+const fillHol=l=>$('editor').replaceChildren(...l.map(holRow));
+function openSettings(){
+ const t=conf.trip||{dest:'',go:'',back:'',ok:false};
+ $('fDest').value=t.dest;$('fGo').value=t.go;$('fBack').value=t.back;$('fOk').checked=t.ok;
+ fillHol(conf.hol);txt('err','');txt('photoMsg','');drawPhoto();
+ $('settings').showModal();$('fields').scrollTop=0;
+}
+$('editor').addEventListener('change',e=>{if(e.target.dataset.f==='open')e.target.closest('#editor>div').querySelector('[data-f=b]').disabled=e.target.checked});
+$('editor').addEventListener('click',e=>{if(e.target.closest('.del'))e.target.closest('#editor>div').remove()});
+$('addHol').onclick=()=>{const d=holRow({e:'🌴',n:'',a:'',b:''});$('editor').append(d);d.scrollIntoView({block:'center'});d.querySelector('[data-f=n]').focus()};
+$('reset').onclick=()=>fillHol(DEFAULTS.hol);
+$('delTrip').onclick=()=>{$('fDest').value=$('fGo').value=$('fBack').value='';$('fOk').checked=false};
+$('close').onclick=$('cancel').onclick=()=>$('settings').close();
+$('gear').onclick=openSettings;
+document.addEventListener('click',e=>{if(e.target.closest('[data-settings]'))openSettings();if(e.target.closest('[data-photo]'))$('file').click()});
+$('form').onsubmit=e=>{e.preventDefault();
+ const dest=$('fDest').value.trim(),go=$('fGo').value,back=$('fBack').value;
+ const c={trip:dest||go||back?{dest,go,back,ok:$('fOk').checked}:null,
+  hol:[...$('editor').children].map(d=>{const f=k=>d.querySelector(`[data-f=${k}]`);return{e:f('e').value.trim(),n:f('n').value.trim(),a:f('a').value,b:f('open').checked?null:f('b').value}}).sort((x,y)=>x.a<y.a?-1:1)};
+ const m=check(c);if(m)return txt('err',m);
+ if(!store(KEY,JSON.stringify(c)))return txt('err','تعذّر الحفظ على هذا الجهاز. تأكدي من توفر مساحة تخزين، وأن التصفح ليس خاصًا.');
+ conf=c;wOff=mOff=0;selW=selM=null;drawAll();tick();$('settings').close();keep();
+};
+addEventListener('storage',e=>{if(e.key===KEY){readConf();drawAll();tick()}if(e.key===PHOTO||e.key===POS)drawPhoto()});
+
+drawAll();drawPhoto();tick();go('home');
 setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});addEventListener('pageshow',tick);
 /* العمل دون اتصال (في النسخة المثبتة فقط) */
 try{if('serviceWorker'in navigator&&location.protocol.startsWith('http')&&!/claude/.test(location.hostname))
